@@ -1,130 +1,85 @@
-![Versión](https://img.shields.io/badge/versión-2.8-blue)
-![Licencia](https://img.shields.io/badge/licencia-Apache-green)
-# ![FastHost Project](https://github.com/user-attachments/assets/71b1e13e-b816-428c-982a-fc06e0273b78)
+# FastHost
 
-## FastHost
-FastHost is a simple and lightweight web server developed in Python. This project allows you to run a local web server that can serve HTML content entered directly or loaded from a file in a specified directory.
+**A lightweight Python project for local HTML serving and SMTP experiments.**
 
-### Features
+FastHost contains two small, independent command-line scripts:
 
-- Simple web server that listens on `localhost` and a configurable port (default `8080`).
-- Allows entering HTML code manually or loading it from an HTML file.
-- Responds to HTTP requests with the provided HTML content.
-- Easy to use and configure.
+- **FastHost** (`fasthost.py`) — serves HTML content from a local HTTP socket.
+- **FastMail** (`fastmail.py`) — demonstrates sending a plain-text email through an SMTP server.
 
- ### Requirements
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-green.svg)](LICENSE)
 
-- Python 3.x
-- HTML, CSS, and JavaScript in the same file
+## Components
 
-### Installation
+### FastHost — local HTTP server
 
-1. Clone or download the repository:
-```
+FastHost lets you provide HTML in either of two ways:
+
+1. Enter HTML directly in the terminal.
+2. Load an existing `.html` file from a directory.
+
+It then listens on `localhost:8080` and returns the supplied HTML in response to incoming HTTP requests.
+
+The implementation uses Python's standard-library `socket` module. It is intentionally minimal and is suitable for local previews, learning and simple experiments.
+
+### FastMail — SMTP example
+
+FastMail prompts for a recipient, subject and message body, then uses Python's `smtplib` to connect to an SMTP server using STARTTLS.
+
+The current script contains placeholder SMTP host, username and password values. **It will not send mail until these settings are configured.** Do not replace the placeholders with real credentials and commit them to a public repository. Use a secure configuration approach before adapting this example for real accounts.
+
+## Requirements
+
+- Python 3
+- No third-party Python packages are required by the current scripts.
+- An SMTP account and provider settings are required only for FastMail.
+
+## Installation
+
+```bash
 git clone https://github.com/S3RGI09/FastHost.git
 cd FastHost
 ```
-2. Run the script:
-```
-python fasthost.py
-```
-### Usage
 
-When you run the script, you will be asked to choose how to provide the HTML content:
+## Run FastHost
 
-1. **Enter HTML code directly**: You can type the HTML code line by line and press Enter twice to finish.
-2. **Load HTML code from a file**: Enter the directory path and name of the HTML file to read its content.
-
-The server will listen on `http://localhost:8080` and serve the provided content. To stop the server, you can press `Ctrl + C` in your terminal.
-
- ### Example of execution
-```
-Select an option to provide the HTML content:
-1. Enter the HTML code directly
-2. Load the HTML code from a file
-Enter 1 or 2: 1
-```
-```
-Enter the HTML code (press Enter twice to finish):
-```
-```html
-<html>
-<head>
-<title>My Web Server</title>
-</head>
-<body>
-<h1>Hello, world!</h1>
-<p>This is a simple web server built with Python.</p>
-</body>
-</html>
-```
-### Technical details
-
-- Uses the Python standard library (`socket`) to create a basic web server.
-- Supports simple HTTP requests and responds with the provided HTML content.
-- Not suitable for production, but is an excellent educational and testing tool.
-
- >[!warning]
->While static content such as HTML, CSS and JavaScript is not dangerous, the server can be compromised by a third party. You are responsible for the security of your server.
->The server is designed for low traffic and use on a local network, although it is possible to redirect the ports of your router to point to the port of your private IP through your public IP, it is not recommended.
-
->[!note]
->The server is designed to work with low load, if your website is going to receive high traffic, it is recommended to use other alternatives such as **Nginx** or **Apache**
-
-## FastMail
-FastMail is a simple and lightweight mail server developed in Python. This project allows you to send emails from the console in a simple way.
-
-### Features
-
-- Sends emails through a configured SMTP server.
-- Requests the recipient's address, subject and body of the message.
-- Prints the mail server's response when sending the message.
-- Ideal for testing and educational use.
-
- ### Requirements
-
-- Python 3.x
-
-### Installation
-
-1. Clone or download the repository:
-```
-git clone https://github.com/S3RGI09/FastHost
-cd FastHost
+```bash
+python3 fasthost.py
 ```
 
-3. Run the script:
-`python FastHost`
+Choose whether to enter HTML manually or load it from a file. The server will be available at:
 
-### Usage
-
-When you run the script, you will be asked to enter the recipient's email address, subject, and body of the message. The email will then be sent through the configured SMTP server and the server's response will be printed.
-
-### Example of execution
+```text
+http://localhost:8080
 ```
-Enter the recipient's email address: example@example.com
-Enter the email subject: Test Sending
-Enter the email body: This is a test email sent from FastMail.
 
-Email sent successfully.
- Server response: <SMTP server response>
+Stop the server with `Ctrl+C`.
+
+An example page is available in [example.html](example.html).
+
+## Run FastMail
+
+```bash
+python3 fastmail.py
 ```
-### Technical details
 
-- Uses Python's `smtplib` library to send emails via SMTP.
-- Handles the `Ctrl+C` kill signal to close the connection gracefully.
-- Not suitable for production, but useful for testing and demos.
+Before using it, inspect `fastmail.py` and configure a legitimate SMTP provider. The repository version uses example placeholder values and is not ready to authenticate with a real mail account.
 
->[!warning]
->Try not to send an email to addresses from well-known providers such as Gmail, Yahoo!, Outlook, Hotmail, ProtonMail, TutaMail and many others. These companies can intercept your email as **spam** and block the IP from which it comes. Even if the content of the email is harmless, the server can enter the address and IP into a blacklist for not having a domain.
+## Security and limitations
 
->[!note]
->We recommend using a domain you own to send emails. Although the program can work without it, it is more convenient and easier to use a domain.
+- FastHost binds to `localhost`, not to a public network interface.
+- It is a minimal HTTP example, not a hardened web server. It does not implement production-grade request parsing, routing, concurrency, TLS or application security controls.
+- Do not expose it directly to the public Internet or use it for production workloads.
+- FastMail is a demonstration script. Do not store credentials in source code or commit secrets.
+- Sending email is subject to your provider's authentication, rate limits and anti-abuse policies.
 
- ## Contributions
+For production web hosting, use a maintained server such as [Nginx](https://nginx.org/) or [Apache HTTP Server](https://httpd.apache.org/). For production email delivery, use a properly configured mail provider and a secure secrets-management approach.
 
-If you would like to contribute to FastHost or FastMail, feel free to fork the repository and submit a pull request!
+## Contributing
+
+Issues and pull requests are welcome. Keep changes small, documented and suitable for the educational scope of the project.
 
 ## License
 
-This project is licensed under the [Apache License 2.0](LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE).
