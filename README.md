@@ -1,5 +1,7 @@
 # FastHost
 
+[![CI](https://github.com/S3RGI09/FastHost/actions/workflows/ci.yml/badge.svg)](https://github.com/S3RGI09/FastHost/actions/workflows/ci.yml)
+
 **A lightweight Python project for local HTML serving and SMTP experiments.**
 
 FastHost contains two small, independent command-line scripts:
@@ -83,3 +85,10 @@ Issues and pull requests are welcome. Keep changes small, documented and suitabl
 ## License
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).
+
+
+## Project resources
+
+- [Changelog](CHANGELOG.md)
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
