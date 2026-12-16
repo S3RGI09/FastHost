@@ -8,7 +8,7 @@ FastHost contains two small, independent command-line scripts:
 - **FastMail** (`fastmail.py`) — demonstrates sending a plain-text email through an SMTP server.
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-Apache--2.0-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 ## Components
 
@@ -82,4 +82,4 @@ Issues and pull requests are welcome. Keep changes small, documented and suitabl
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+GNU General Public License v3.0. See [LICENSE](LICENSE).
